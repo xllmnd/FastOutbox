@@ -1,0 +1,10 @@
+﻿@FastOutbox_Sample_HostAddress = http://localhost:5139
+
+### 1. Yeni Sipariş Oluştur (Event Tetikle)
+POST {{FastOutbox_Sample_HostAddress}}/orders
+Content-Type: application/json
+
+{
+  "customerEmail": "musteri@ornek.com",
+  "totalAmount": 1250.50
+}
