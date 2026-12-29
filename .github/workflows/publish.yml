@@ -25,8 +25,11 @@ jobs:
       - name: Restore dependencies
         run: dotnet restore
 
-      - name: Build and Test
-        run: dotnet test -c Release --no-restore
+      - name: Build solution
+        run: dotnet build -c Release --no-restore
+
+      - name: Run tests
+        run: dotnet test -c Release --no-build
 
       - name: Pack NuGet packages
         run: dotnet pack -c Release --no-build -o ./nupkgs
@@ -39,3 +42,4 @@ jobs:
 
       - name: Push packages to NuGet.org
         run: dotnet nuget push ./nupkgs/*.nupkg --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --source https://nuget.org --skip-duplicate
+
