@@ -1,25 +1,30 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-  </PropertyGroup>
+	<PropertyGroup>
+		<TargetFramework>net9.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
 
-  <ItemGroup>
-    <Compile Remove="NewFolder\**" />
-    <EmbeddedResource Remove="NewFolder\**" />
-    <None Remove="NewFolder\**" />
-  </ItemGroup>
+	<PropertyGroup>
+		<Description>Entity Framework Core storage provider and SaveChangesInterceptor for FastOutbox.</Description>
+	</PropertyGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\FastOutbox.Abstractions\FastOutbox.Abstractions.csproj" />
-    <ProjectReference Include="..\FastOutbox.Core\FastOutbox.Core.csproj" />
-  </ItemGroup>
 
-  <ItemGroup>
-    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.23" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="9.0.23" />
-  </ItemGroup>
+	<ItemGroup>
+		<Compile Remove="NewFolder\**" />
+		<EmbeddedResource Remove="NewFolder\**" />
+		<None Remove="NewFolder\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\FastOutbox.Abstractions\FastOutbox.Abstractions.csproj" />
+		<ProjectReference Include="..\FastOutbox.Core\FastOutbox.Core.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.23" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="9.0.23" />
+	</ItemGroup>
 
 </Project>
